@@ -1,0 +1,612 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#f8f4ee;
+font-family:"Acumin Pro";
+color:#223c75;
+font-size:18px;
+}
+
+.container{
+max-width:500px;
+margin:auto;
+padding:15px;
+}
+
+header{
+text-align:center;
+}
+
+header h3{
+font-size:18px;
+margin-top:20px;
+}
+
+.foto{
+width:200px;
+}
+
+h1{
+font-family:'Great Vibes';
+font-size:60px;
+color:#c79a38;
+}
+
+h2{
+font-size:25px;
+font-weight:400;
+}
+
+.card{
+background:#f6f1e8;
+border:2px solid #c79a38;
+border-radius:12px;
+padding:20px;
+margin-top:15px;
+text-align:center;
+}
+
+.titulo-card{
+font-weight:600;
+}
+
+audio{
+width:100%;
+margin-top:15px;
+}
+
+.mapa-card{
+    position: relative;
+    display: block;
+    width: 260px;
+    margin: 15px auto 0;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.mapa-card img{
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+/* Zoom suave */
+.mapa-card:hover img{
+    transform: scale(1.08);
+}
+
+/* Overlay elegante */
+.mapa-overlay{
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.55),
+        rgba(0,0,0,0.05)
+    );
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.mapa-card:hover .mapa-overlay{
+    opacity: 1;
+}
+
+.mapa-overlay span{
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    background: rgba(0,0,0,0.4);
+    padding: 6px 10px;
+    border-radius: 12px;
+    backdrop-filter: blur(4px);
+}
+
+.linea{
+height:1px;
+background:#c79a38;
+margin:20px 0;
+}
+
+.padres{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.corazon{
+font-size:50px;
+color:#c79a38;
+}
+
+#contador{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin-top:20px;
+    flex-wrap:wrap;
+}
+
+.tiempo{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    min-width:65px;
+}
+
+.tiempo span{
+    font-size:42px;
+    font-weight:bold;
+    color:#c79a38;
+    line-height:1;
+}
+
+.tiempo small{
+    margin-top:8px;
+    font-size:13px;
+    color:#223c75;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.boton{
+display:inline-block;
+margin-top:15px;
+text-decoration:none;
+color:#223c75;
+}
+
+.confirmar{
+display:block;
+text-align:center;
+border:2px solid #c79a38;
+padding:20px;
+margin-top:15px;
+border-radius:12px;
+color:#223c75;
+font-weight:bold;
+text-decoration:none;
+}
+
+footer{
+padding:40px 20px;
+text-align:center;
+}
+/* ===========================
+   Pantalla de Inicio
+=========================== */
+
+#inicio{
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    overflow:hidden;
+
+    z-index:9999;
+}
+
+/* Imagen de fondo */
+
+#inicio::before{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background:url("img/Thiago Loenel-12.jpg") center center/cover no-repeat;
+
+    animation:zoomFondo 18s ease-in-out infinite alternate;
+
+    z-index:1;
+}
+
+/* Capa oscura */
+
+#inicio::after{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background:linear-gradient(
+        rgba(0,0,0,.20),
+        rgba(0,0,0,.45)
+    );
+
+    z-index:2;
+}
+
+/* Contenido */
+
+.contenido-inicio{
+    position:relative;
+    z-index:3;
+    width:90%;
+    max-width:500px;
+margin-right: 85px;
+  
+}
+
+.contenido-inicio h3{
+    color:#fff;
+    font-size:25px;
+    font-weight:300;
+    letter-spacing:3px;
+    margin-top:350px;
+    margin-bottom:75px;
+
+    text-shadow:0 2px 12px rgba(0,0,0,.6);
+}
+
+.contenido-inicio h1{
+    font-family:'Great Vibes';
+    font-size:clamp(60px,10vw,85px);
+	
+    margin:15px 0;
+
+    text-shadow:0 5px 20px rgba(0,0,0,.65);
+}
+
+.contenido-inicio p{
+    color:white;
+
+    font-size:clamp(18px,4vw,22px);
+
+    margin-bottom:35px;
+
+    text-shadow:0 2px 12px rgba(0,0,0,.6);
+}
+
+#abrirInvitacion{
+
+    padding:16px 40px;
+
+    border:none;
+    border-radius:50px;
+
+    background:#c79a38;
+
+    color:white;
+
+    font-size:18px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+
+#abrirInvitacion:hover{
+
+    transform:translateY(-4px) scale(1.05);
+
+    background:#d6ac47;
+}
+
+/* Responsive */
+
+@media (max-width:768px){
+
+    .contenido-inicio{
+
+        width:92%;
+        padding:1px;
+
+    }
+
+    .contenido-inicio h1{
+
+        font-size:58px;
+
+    }
+
+    .contenido-inicio h3{
+
+        font-size:13px;
+
+    }
+
+    .contenido-inicio p{
+
+        font-size:18px;
+
+    }
+
+    #abrirInvitacion{
+
+        width:100%;
+        max-width:280px;
+
+    }
+
+    #inicio::before{
+
+        background-position:center top;
+
+    }
+
+}
+
+/* Animaciones */
+
+@keyframes zoomFondo{
+
+    from{
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        transform:scale(1.08);
+
+    }
+
+}
+
+#contenidoPrincipal{
+    display:none;
+}
+
+
+/* ==========================
+   Portada
+========================== */
+
+.hero{
+    position: relative;
+    width: 100%;
+    height: 650px;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.hero-img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* Capa oscura */
+
+.hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background:linear-gradient(
+        rgba(0,0,0,.15),
+        rgba(0,0,0,.45)
+    );
+}
+
+/* Texto */
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:25px;
+
+    z-index:2;
+}
+
+.hero-overlay h3{
+    color:white;
+    letter-spacing:3px;
+    font-size:15px;
+    margin-bottom:200px;
+
+    text-shadow:0 3px 10px rgba(0,0,0,.6);
+}
+
+.hero-overlay h1{
+    font-family:'Great Vibes';
+    font-size:72px;
+    margin-bottom:10px;
+	margin-top:50px;
+
+    text-shadow:0 5px 20px rgba(0,0,0,.6);
+}
+
+.hero-overlay h2{
+    color:white;
+    font-size:24px;
+    font-weight:400;
+
+    text-shadow:0 3px 10px rgba(0,0,0,.6);
+}
+
+@media (max-width:768px){
+
+    .hero{
+        height: 520px;
+    }
+
+    .hero-img{
+        object-position: center top;
+    }
+
+    .hero-overlay h1{
+        font-size:56px;
+    }
+
+    .hero-overlay h2{
+        font-size:20px;
+    }
+
+    .hero-overlay h3{
+        font-size:13px;
+    }
+
+}
+
+
+/* ==========================
+   carrucel
+========================== */
+
+.galeria{
+    margin:40px 0;
+}
+
+.galeria h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.carousel{
+    display:flex;
+    overflow-x:auto;
+    gap:18px;
+
+    scroll-snap-type:x mandatory;
+    scroll-behavior:smooth;
+
+    padding:0 20px 15px;
+}
+
+.carousel::-webkit-scrollbar{
+    display:none;
+}
+
+.foto-galeria{
+
+    flex:0 0 90%;
+
+    height:520px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    scroll-snap-align:center;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+
+}
+
+.foto-galeria:hover{
+
+    transform:scale(.98);
+
+}
+
+#lightbox{
+
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,.75);
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    backdrop-filter:blur(6px);
+
+    z-index:99999;
+
+}
+
+#imagenGrande{
+
+    width:90%;
+    max-width:700px;
+
+    max-height:90vh;
+
+    border-radius:18px;
+
+    animation:zoom .3s;
+
+}
+
+#cerrar{
+
+    position:absolute;
+
+    top:20px;
+    right:25px;
+
+    font-size:40px;
+
+    color:white;
+
+    cursor:pointer;
+
+}
+
+@keyframes zoom{
+
+from{
+
+transform:scale(.8);
+opacity:0;
+
+}
+
+to{
+
+transform:scale(1);
+opacity:1;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.foto-galeria{
+
+    flex:0 0 88%;
+
+    height:430px;
+
+}
+
+}
+
+#imagenGrande{
+
+    width:95vw;
+    height:90vh;
+
+    object-fit:contain;
+
+    border-radius:18px;
+
+}
